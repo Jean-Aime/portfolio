@@ -5,7 +5,7 @@ import { Terminal, Github, Linkedin, Mail, Globe, Cpu } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  
+
   const links = [
     { name: 'About', href: '#about' },
     { name: 'Experience', href: '#experience' },
@@ -20,28 +20,33 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-[#020617] border-t border-white/5 pt-20 pb-10">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-          <div className="md:col-span-2 space-y-6">
+    <footer className="border-t border-border/60 bg-background">
+      <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="space-y-6 md:col-span-5">
             <div className="flex items-center gap-3">
-              <div className="size-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                <Terminal size={20} />
-              </div>
-              <span className="text-xl font-black tracking-tight text-white">JEAN AIMÉ BARIHUJE</span>
+              <span className="flex size-9 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
+                <Terminal size={16} />
+              </span>
+              <span className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-foreground">
+                JEAN AIMÉ BARIHUJE
+              </span>
             </div>
-            <p className="text-slate-400 max-w-sm leading-relaxed">
-              Driving digital transformation through strategic innovation and technical excellence. Building secure, scalable, and future-ready digital ecosystems.
+
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Driving digital transformation through strategic innovation and technical excellence.
+              Building secure, scalable, and future-ready digital ecosystems.
             </p>
-            <div className="flex items-center gap-4">
-              {socials.map((social, i) => (
-                <a 
-                  key={i} 
-                  href={social.href} 
-                  target="_blank" 
+
+            <div className="flex items-center gap-2">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="size-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary/40 transition-all"
                   aria-label={social.label}
+                  className="flex size-10 items-center justify-center rounded-lg border border-border bg-card/50 text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                 >
                   {social.icon}
                 </a>
@@ -49,12 +54,17 @@ const Footer = () => {
             </div>
           </div>
 
-          <div>
-            <h4 className="text-white font-bold mb-6 uppercase tracking-widest text-xs">Navigation</h4>
-            <ul className="space-y-4">
+          <div className="md:col-span-3">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground">
+              Navigation
+            </h4>
+            <ul className="mt-5 space-y-3">
               {links.map((link) => (
                 <li key={link.name}>
-                  <a href={link.href} className="text-slate-400 hover:text-primary transition-colors text-sm">
+                  <a
+                    href={link.href}
+                    className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                  >
                     {link.name}
                   </a>
                 </li>
@@ -62,36 +72,38 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-white font-bold mb-6 uppercase tracking-widest text-xs">System Info</h4>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3 text-xs text-slate-500">
-                <Cpu size={14} className="text-primary" />
+          <div className="md:col-span-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground">
+              System Info
+            </h4>
+            <div className="mt-5 space-y-3 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              <div className="flex items-center gap-3">
+                <Cpu size={14} className="shrink-0 text-primary" aria-hidden="true" />
                 <span>CORE_VERSION: 6.0.3</span>
               </div>
-              <div className="flex items-center gap-3 text-xs text-slate-500">
-                <Globe size={14} className="text-primary" />
+              <div className="flex items-center gap-3">
+                <Globe size={14} className="shrink-0 text-primary" aria-hidden="true" />
                 <span>LOC: KIGALI, RWANDA</span>
               </div>
-              <div className="flex items-center gap-3 text-xs">
-                <div className="size-2 rounded-full bg-green-500 animate-pulse"></div>
-                <span className="text-green-500 font-mono">SYNC: ACTIVE</span>
+              <div className="flex items-center gap-3">
+                <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-emerald-400" />
+                <span className="text-emerald-400/90">SYNC: ACTIVE</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="mt-14 flex flex-col gap-3 border-t border-border/60 pt-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-1">
-            <p className="text-slate-500 text-[10px] font-mono uppercase tracking-widest">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               &copy; {currentYear} JEAN AIMÉ BARIHUJE. ALL RIGHTS RESERVED.
             </p>
-            <p className="text-slate-600 text-[8px] font-mono uppercase tracking-widest">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
               v1.0.4-stable
             </p>
           </div>
-          <p className="text-slate-500 text-[10px] font-mono uppercase tracking-widest">
-            DESIGNED & DEVELOPED WITH PRECISION
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+            DESIGNED &amp; DEVELOPED WITH PRECISION
           </p>
         </div>
       </div>

@@ -3,21 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 const ScrollToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.pageYOffset > 300);
     };
 
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
@@ -32,18 +27,20 @@ const ScrollToTop = () => {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.8 }}
-          className="fixed bottom-8 right-8 z-50"
+          exit={{ opacity: 0, scale: 0.85 }}
+          transition={{ duration: 0.2 }}
+          className="fixed bottom-6 right-6 z-50"
         >
-          <Button
+          <button
+            type="button"
             onClick={scrollToTop}
-            size="icon"
-            className="size-12 rounded-full shadow-lg shadow-primary/20 bg-primary hover:bg-primary/90 text-white"
+            aria-label="Scroll to top"
+            className="flex size-11 items-center justify-center rounded-full border border-border bg-card/90 text-foreground shadow-lg backdrop-blur transition-colors hover:border-primary/50 hover:text-primary"
           >
-            <ArrowUp size={24} />
-          </Button>
+            <ArrowUp size={20} />
+          </button>
         </motion.div>
       )}
     </AnimatePresence>

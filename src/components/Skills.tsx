@@ -3,64 +3,86 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Code, Lock, Briefcase } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 
 const Skills = () => {
   const categories = [
-    { 
-      title: "Technical Skills", 
-      icon: <Code size={24} />, 
-      skills: ["React.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "PHP", "Web Application Development", "Responsive Web Design"],
-      color: "from-blue-500/20 to-cyan-500/20"
+    {
+      title: "Technical Skills",
+      icon: <Code size={20} />,
+      skills: ["React.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "PHP", "Web Application Development", "Responsive Web Design"]
     },
-    { 
-      title: "Infrastructure & Security", 
-      icon: <Lock size={24} />, 
-      skills: ["Cybersecurity", "Network Security", "System Admin", "IT Infrastructure", "Network Automation", "Cloud Systems", "Incident Response", "Risk Management"],
-      color: "from-purple-500/20 to-pink-500/20"
+    {
+      title: "Infrastructure & Security",
+      icon: <Lock size={20} />,
+      skills: ["Cybersecurity", "Network Security", "System Admin", "IT Infrastructure", "Network Automation", "Cloud Systems", "Incident Response", "Risk Management"]
     },
-    { 
-      title: "Business & Leadership", 
-      icon: <Briefcase size={24} />, 
-      skills: ["Startup Company Structuring", "Corporate Governance Design", "Enterprise Organizational Architecture", "Operational Division Management", "Strategic Partnerships Development", "Business Leveraging", "Ecosystem Strategy", "Innovation Management"],
-      color: "from-emerald-500/20 to-teal-500/20"
+    {
+      title: "Business & Leadership",
+      icon: <Briefcase size={20} />,
+      skills: ["Startup Company Structuring", "Corporate Governance Design", "Enterprise Organizational Architecture", "Operational Division Management", "Strategic Partnerships Development", "Business Leveraging", "Ecosystem Strategy", "Innovation Management"]
     }
   ];
 
   return (
-    <section id="skills" className="py-32 relative">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-black mb-4">Core Competencies</h2>
-          <p className="text-slate-400 max-w-2xl mx-auto">A comprehensive overview of my technical expertise and strategic leadership capabilities as outlined in my professional profile.</p>
-        </div>
+    <section id="skills" className="border-t border-border/60 py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,19rem)_1fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionHeading
+              title="Core Competencies"
+              description="A comprehensive overview of my technical expertise and strategic leadership capabilities as outlined in my professional profile."
+            />
+            <div
+              aria-hidden="true"
+              className="mt-9 h-px w-full bg-gradient-to-r from-primary/60 via-border to-transparent"
+            />
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {categories.map((cat, i) => (
-            <motion.div 
-              key={i} 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="relative p-8 rounded-3xl bg-card border border-border/50 hover:border-primary/40 transition-all duration-500 group overflow-hidden"
-            >
-              <div className={`absolute inset-0 bg-gradient-to-br ${cat.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
-              
-              <div className="relative z-10">
-                <div className="size-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
-                  {cat.icon}
-                </div>
-                <h3 className="text-xl font-bold text-white mb-6">{cat.title}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {cat.skills.map((s, k) => (
-                    <span key={k} className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-slate-400 group-hover:text-white group-hover:border-primary/30 transition-colors">
-                      {s}
+          <ol className="border-t border-border/60">
+            {categories.map((category, index) => (
+              <motion.li
+                key={category.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.5, delay: index * 0.07, ease: 'easeOut' }}
+                className="group border-b border-border/60"
+              >
+                <div className="grid gap-5 py-8 sm:grid-cols-[auto_1fr] sm:gap-8 lg:py-10">
+                  <div className="flex items-center gap-3 sm:w-12 sm:flex-col sm:items-start sm:gap-4">
+                    <span className="font-mono text-[11px] tracking-[0.22em] text-primary/70 transition-colors duration-300 group-hover:text-primary">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                  ))}
+                    <span className="flex size-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary transition-colors duration-300 group-hover:border-primary/45 group-hover:bg-primary/15">
+                      {category.icon}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                      {category.title}
+                    </h3>
+
+                    <ul className="mt-5 grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
+                      {category.skills.map((skill) => (
+                        <li
+                          key={skill}
+                          className="flex items-start gap-3 font-mono text-[11.5px] leading-relaxed text-muted-foreground transition-colors duration-300 group-hover:text-foreground/80"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.6em] h-px w-3 shrink-0 bg-border transition-colors duration-300 group-hover:bg-primary/50"
+                          />
+                          <span>{skill}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

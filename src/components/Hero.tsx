@@ -1,143 +1,160 @@
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Github, Mail, Linkedin, ArrowRight, Terminal } from 'lucide-react';
 import Scene3D from './Scene3D';
 
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.09, delayChildren: 0.1 },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: 'easeOut' },
+  },
+};
+
+const socials = [
+  { icon: <Github size={18} />, href: 'https://github.com/Jean-Aime', label: 'GitHub' },
+  { icon: <Linkedin size={18} />, href: 'https://linkedin.com/in/jean-aimé-8827b51b4', label: 'LinkedIn' },
+  { icon: <Mail size={18} />, href: 'mailto:baraime450@gmail.com', label: 'Email' },
+];
+
 const Hero = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.21, 0.47, 0.32, 0.98],
-      },
-    },
-  };
-
   return (
-    <section id="home" className="min-h-screen flex flex-col justify-start pt-24 lg:pt-32 relative overflow-hidden bg-[#020617]">
+    <section
+      id="home"
+      className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24"
+    >
       <Scene3D />
-      
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_25%_0%,rgba(14,165,233,0.12),transparent_55%)]"
+      />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          <motion.div 
+      <div className="mx-auto w-full max-w-6xl px-6 lg:px-8">
+        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-7 space-y-6 text-center lg:text-left order-1"
+            className="lg:col-span-7"
           >
-            <motion.div 
+            <motion.div
               variants={itemVariants}
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 backdrop-blur-xl"
+              className="inline-flex items-center gap-3 rounded-full border border-primary/25 bg-primary/[0.07] px-4 py-2"
             >
-              <div className="size-2 rounded-full bg-primary animate-pulse"></div>
-              <span className="text-[10px] font-black text-primary tracking-[0.2em] uppercase">Chief Digital Assets & Innovation Officer</span>
+              <span aria-hidden="true" className="relative flex size-2">
+                <span className="absolute inset-0 animate-ping rounded-full bg-primary/60" />
+                <span className="relative size-2 rounded-full bg-primary" />
+              </span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary sm:text-[11px]">
+                Chief Digital Assets &amp; Innovation Officer
+              </span>
             </motion.div>
-            
-            <div className="space-y-4">
-              <motion.h1 
-                variants={itemVariants}
-                className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight text-white"
-              >
-                <span className="block">Jean Aimé</span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-cyan-400 to-blue-500 block">
-                  BARIHUJE
-                </span>
-              </motion.h1>
-              
-              <motion.p 
-                variants={itemVariants}
-                className="max-w-lg mx-auto lg:mx-0 text-base sm:text-lg text-slate-400 font-light leading-relaxed border-l-0 lg:border-l-2 border-primary/20 lg:pl-6"
-              >
-                Web Developer and Technology Operations Professional specializing in <span className="text-white font-semibold">Full-Stack Engineering</span>, <span className="text-white font-semibold">Cybersecurity</span>, and <span className="text-white font-semibold">Digital Transformation</span>.
-              </motion.p>
-            </div>
-            
-            <motion.div 
+
+            <motion.h1
               variants={itemVariants}
-              className="flex flex-wrap items-center justify-center lg:justify-start gap-6"
+              className="mt-8 font-display text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.03em] text-foreground sm:text-6xl lg:text-7xl xl:text-[4.75rem]"
             >
-              <Button asChild size="lg" className="h-12 px-8 text-sm font-bold bg-primary hover:bg-primary/90 text-white rounded-xl shadow-xl shadow-primary/20 transition-all hover:scale-105 active:scale-95">
+              <span className="block">Jean Aimé</span>
+              <span className="block text-primary">BARIHUJE</span>
+            </motion.h1>
+
+            <motion.p
+              variants={itemVariants}
+              className="mt-8 max-w-xl border-l-2 border-primary/30 pl-5 text-base font-light leading-relaxed text-muted-foreground sm:text-lg"
+            >
+              Web Developer and Technology Operations Professional specializing in{' '}
+              <span className="font-semibold text-foreground">Full-Stack Engineering</span>,{' '}
+              <span className="font-semibold text-foreground">Cybersecurity</span>, and{' '}
+              <span className="font-semibold text-foreground">Digital Transformation</span>.
+            </motion.p>
+
+            <motion.div
+              variants={itemVariants}
+              className="mt-10 flex flex-wrap items-center gap-4"
+            >
+              <Button asChild size="lg" className="h-12 gap-2 rounded-lg px-7 text-sm font-semibold">
                 <a href="#projects">
                   View Projects
-                  <ArrowRight className="ml-2" size={16} />
+                  <ArrowRight size={16} />
                 </a>
               </Button>
-              
-              <div className="flex items-center gap-3">
-                {[
-                  { icon: <Github size={18} />, href: "https://github.com/Jean-Aime", label: "GitHub" },
-                  { icon: <Linkedin size={18} />, href: "https://linkedin.com/in/jean-aimé-8827b51b4", label: "LinkedIn" },
-                  { icon: <Mail size={18} />, href: "mailto:baraime450@gmail.com", label: "Email" }
-                ].map((social, i) => (
-                  <motion.a
-                    key={i}
+
+              <div className="flex items-center gap-2">
+                {socials.map((social) => (
+                  <a
+                    key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ y: -4, scale: 1.1 }}
-                    className="group relative p-3 rounded-xl bg-white/5 border border-white/10 text-slate-400 hover:text-primary hover:border-primary/40 transition-all backdrop-blur-2xl"
-                    title={social.label}
+                    aria-label={social.label}
+                    className="flex size-11 items-center justify-center rounded-lg border border-border bg-card/40 text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary"
                   >
                     {social.icon}
-                  </motion.a>
+                  </a>
                 ))}
               </div>
             </motion.div>
           </motion.div>
 
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
-            className="lg:col-span-5 relative order-2"
+          <motion.figure
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25, ease: 'easeOut' }}
+            className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:ml-auto lg:max-w-none"
           >
-            <div className="relative group max-w-[320px] sm:max-w-[400px] mx-auto lg:ml-auto">
-              <div className="absolute -inset-1 bg-gradient-to-r from-primary to-blue-600 rounded-[2rem] blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-700"></div>
-              <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl bg-slate-900">
-                <img 
-                  src="/images/profile.JPG" 
-                  alt="Jean Aimé BARIHUJE" 
-                  className="w-full h-full object-cover transition-all duration-1000 scale-105 group-hover:scale-100" 
+            <div
+              aria-hidden="true"
+              className="absolute -inset-6 -z-10 rounded-[2rem] bg-primary/[0.08] blur-3xl"
+            />
+
+            <div className="overflow-hidden rounded-2xl border border-border bg-card">
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <img
+                  src="/images/profile.JPG"
+                  alt="Jean Aimé BARIHUJE"
+                  width={800}
+                  height={1000}
+                  loading="eager"
+                  decoding="async"
+                  className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent opacity-60"></div>
-                
-                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-black/40 backdrop-blur-3xl border border-white/10">
-                  <div className="flex items-center justify-between">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <Terminal size={12} className="text-primary" />
-                        <p className="text-[9px] text-primary font-black uppercase tracking-[0.2em]">System Status</p>
-                      </div>
-                      <p className="text-white font-mono text-[10px]">Innovation Lead: Active</p>
-                    </div>
-                    <div className="relative">
-                      <div className="size-2.5 rounded-full bg-green-500 animate-ping absolute inset-0"></div>
-                      <div className="size-2.5 rounded-full bg-green-500 relative shadow-[0_0_10px_#22c55e]"></div>
-                    </div>
-                  </div>
-                </div>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent"
+                />
               </div>
+
+              <figcaption className="flex items-center justify-between gap-4 border-t border-border px-5 py-4">
+                <div>
+                  <div className="flex items-center gap-2 text-primary">
+                    <Terminal size={12} />
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.2em]">
+                      System Status
+                    </span>
+                  </div>
+                  <p className="mt-1 font-mono text-[11px] text-muted-foreground">
+                    Innovation Lead: Active
+                  </p>
+                </div>
+                <span aria-hidden="true" className="relative flex size-2.5">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" />
+                  <span className="relative size-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+                </span>
+              </figcaption>
             </div>
-          </motion.div>
+          </motion.figure>
         </div>
       </div>
     </section>

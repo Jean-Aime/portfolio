@@ -2,142 +2,191 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, Code, Star, ArrowRight, Layout, Globe, Plane } from 'lucide-react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import SectionHeading from './SectionHeading';
 
 const Projects = () => {
-  const featuredProjects = [
+  const deployments = [
     {
-      id: 1,
-      name: "Jacom-Platform",
-      description: "A comprehensive enterprise-grade platform designed for streamlined business operations and digital asset management.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop",
-      icon: <Layout size={24} />,
-      tags: ["React", "Node.js", "Enterprise"],
-      link: "https://github.com/Jean-Aime/Jacom-Platform",
-      live: "#"
+      id: 'jascome',
+      name: 'JAS.COME',
+      client: 'JAS.COME Consulting',
+      sector: 'Consulting & Innovation',
+      description: "A technology-driven consulting firm specializing in computer consultancy, digital transformation, management advisory, systems integration, and engineering advisory.",
+      domain: 'jascome.com',
+      href: 'https://www.jascome.com/',
+      image: '/images/projects/jascome.jpg',
+      alt: 'Homepage of JAS.COME Consulting & Innovation Solutions',
     },
     {
-      id: 2,
-      name: "EditionSystem",
-      description: "An advanced content management and publishing system built for high-performance digital editorial workflows.",
-      image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=2372&auto=format&fit=crop",
-      icon: <Code size={24} />,
-      tags: ["TypeScript", "CMS", "Workflow"],
-      link: "https://github.com/Jean-Aime/editionsystem",
-      live: "#"
+      id: 'gira-institute',
+      name: 'GLOBAL Institute',
+      client: 'GLOBAL Institute',
+      sector: 'Research & Advisory',
+      description: "A global institute of research and advisory offering professional education, evidence-led research and institutional advisory services in Kigali, Rwanda and internationally.",
+      domain: 'gira-institute.com',
+      href: 'https://gira-institute.com/',
+      image: '/images/projects/gira-institute.jpg',
+      alt: 'Homepage of the GLOBAL Institute of Research & Advisory',
     },
     {
-      id: 3,
-      name: "MyTravel",
-      description: "A modern travel planning and booking ecosystem featuring real-time updates and seamless user experiences.",
-      image: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=2535&auto=format&fit=crop",
-      icon: <Plane size={24} />,
-      tags: ["React Native", "API", "Travel"],
-      link: "https://github.com/Jean-Aime/mytravel",
-      live: "#"
-    }
+      id: 'iwacu',
+      name: 'Iwacu Recovery Centre',
+      client: 'Iwacu Recovery Centre',
+      sector: 'Counselling & Recovery',
+      description: "Professional addiction counselling and recovery services. Hope. Healing. Renewal. Individual, group, and family counselling sessions available.",
+      domain: 'iwacurecoverycentre.com',
+      href: 'https://iwacurecoverycentre.com/',
+      image: '/images/projects/iwacu-recovery.jpg',
+      alt: 'Homepage of Iwacu Recovery Centre',
+    },
+    {
+      id: 'zetalent',
+      name: 'ZETALENT MEDIA',
+      client: 'ZETALENT MEDIA',
+      sector: "Women's Sports Media",
+      description: "The leading digital platform for women's sports coverage in Rwanda and East Africa — football, basketball, volleyball, handball, athletics and more.",
+      domain: 'zetalent-media.com',
+      href: 'https://zetalent-media.com/',
+      image: '/images/projects/zetalent-media.jpg',
+      alt: "Homepage of ZETALENT MEDIA women's sports platform",
+    },
+    {
+      id: 'kinyamupira',
+      name: 'Kinyamupira',
+      client: 'Kinyamupira',
+      sector: 'News & Media',
+      description: "A sports news destination delivering the latest stories, match reports and updates across Rwandan and international football.",
+      domain: 'kinyamupira.com',
+      href: 'https://www.kinyamupira.com/',
+      image: '/images/projects/kinyamupira.jpg',
+      alt: 'Homepage of Kinyamupira sports news',
+    },
   ];
 
-  return (
-    <section id="projects" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-widest mb-6"
-          >
-            <Globe size={12} />
-            <span>Portfolio</span>
-          </motion.div>
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-6xl font-black mb-4 tracking-tight"
-          >
-            Featured <span className="text-primary">Deployments</span>
-          </motion.h2>
-          <motion.div 
-            initial={{ width: 0 }}
-            whileInView={{ width: 80 }}
-            viewport={{ once: true }}
-            className="h-1.5 bg-primary mx-auto rounded-full"
-          ></motion.div>
-        </div>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {featuredProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group relative bg-card/50 border border-border/50 rounded-3xl overflow-hidden hover:border-primary/40 transition-all duration-500 backdrop-blur-sm flex flex-col"
-            >
-              <div className="aspect-video relative overflow-hidden">
-                <img 
-                  src={project.image} 
-                  alt={project.name}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent"></div>
-                <div className="absolute bottom-4 left-4 size-10 rounded-xl bg-primary/20 backdrop-blur-md border border-primary/30 flex items-center justify-center text-primary">
-                  {project.icon}
-                </div>
-              </div>
-              
-              <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
-                  {project.name}
-                </h3>
-                <p className="text-muted-foreground text-sm mb-6 line-clamp-3 flex-grow">
-                  {project.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="px-2 py-1 rounded-md bg-primary/10 text-primary text-[10px] font-mono font-bold uppercase tracking-wider">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                
-                <div className="flex items-center gap-3 mt-auto">
-                  <Button variant="outline" size="sm" className="flex-1 gap-2 rounded-xl border-border/50 hover:bg-primary/5" asChild>
-                    <a href={project.link} target="_blank" rel="noopener noreferrer">
-                      <Github size={14} /> Source
-                    </a>
-                  </Button>
-                  <Button size="sm" className="flex-1 gap-2 rounded-xl shadow-lg shadow-primary/10" asChild>
-                    <a href={project.live} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink size={14} /> Live
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+  const total = String(deployments.length).padStart(2, '0');
 
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+  return (
+    <section id="projects" className="border-t border-border/60 py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Portfolio"
+          title={
+            <>
+              Featured <span className="text-primary">Deployments</span>
+            </>
+          }
+        />
+
+        <ol className="mt-10 lg:mt-12">
+          {deployments.map((project, index) => (
+            <li
+              key={project.id}
+              className="lg:sticky"
+              style={{ top: `calc(6rem + ${index * 1.25}rem)` }}
+            >
+              <article className="mb-5 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.75)] lg:mb-6">
+                <div className="grid gap-6 p-4 sm:p-6 lg:grid-cols-[1.08fr_1fr] lg:items-center lg:gap-10 lg:p-8">
+                  <figure className="overflow-hidden rounded-xl border border-border/80 bg-secondary/40">
+                    <div className="flex items-center gap-2 border-b border-border/70 px-4 py-2.5">
+                      <span aria-hidden="true" className="flex gap-1.5">
+                        <span className="size-2 rounded-full bg-border" />
+                        <span className="size-2 rounded-full bg-border" />
+                        <span className="size-2 rounded-full bg-border" />
+                      </span>
+                      <span className="ml-2 truncate font-mono text-[10px] tracking-wide text-muted-foreground">
+                        {project.domain}
+                      </span>
+                    </div>
+                    <img
+                      src={project.image}
+                      alt={project.alt}
+                      width={1280}
+                      height={800}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full object-cover object-top"
+                    />
+                  </figure>
+
+                  <div className="lg:py-2">
+                    <div className="flex items-center gap-4">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">
+                        <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
+                        {index === 0 ? 'Latest' : 'Live'}
+                      </span>
+                      <span className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground">
+                        {String(index + 1).padStart(2, '0')} / {total}
+                      </span>
+                    </div>
+
+                    <p className="mt-6 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                      <span aria-hidden="true" className="h-3 w-px bg-primary/60" />
+                      {project.sector}
+                    </p>
+
+                    <h3 className="mt-3 font-display text-[1.6rem] font-semibold leading-[1.15] tracking-tight text-foreground text-balance sm:text-3xl lg:text-[2rem]">
+                      {project.name}
+                    </h3>
+
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                      {project.description}
+                    </p>
+
+                    <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-border/70 pt-5">
+                      <div>
+                        <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground/70">
+                          Client
+                        </dt>
+                        <dd className="mt-2 font-display text-sm font-semibold text-foreground">
+                          {project.client}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-muted-foreground/70">
+                          Live
+                        </dt>
+                        <dd className="mt-2">
+                          <a
+                            href={project.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex items-center gap-1.5 font-display text-sm font-semibold text-foreground underline decoration-primary/50 underline-offset-4 transition-colors duration-200 hover:text-primary hover:decoration-primary"
+                          >
+                            {project.domain}
+                            <ArrowUpRight
+                              size={14}
+                              aria-hidden="true"
+                              className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            />
+                          </a>
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex justify-center"
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="mt-10 flex justify-center"
         >
-          <Button 
+          <Button
             asChild
-            variant="outline" 
-            size="lg" 
-            className="group h-14 px-8 rounded-2xl border-primary/30 hover:bg-primary/5 text-primary font-bold gap-3"
+            variant="outline"
+            size="lg"
+            className="group h-12 gap-3 rounded-lg border-primary/30 bg-transparent px-6 text-sm font-semibold text-primary hover:bg-primary/[0.07] hover:text-primary"
           >
             <a href="https://github.com/Jean-Aime" target="_blank" rel="noopener noreferrer">
               Explore More on GitHub
-              <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </a>
           </Button>
         </motion.div>

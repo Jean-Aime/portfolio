@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, BrainCircuit } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 
 const Education = () => {
   const education = [
@@ -30,60 +31,64 @@ const Education = () => {
   ];
 
   return (
-    <section id="education" className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12">
+    <section id="education" className="border-t border-border/60 py-16 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className="grid gap-16 lg:grid-cols-2">
           <div>
-            <div className="mb-12">
-              <h2 className="text-4xl font-bold mb-4">Education</h2>
-              <div className="h-1 w-20 bg-primary rounded-full"></div>
-            </div>
-            <div className="space-y-8">
-              {education.map((edu, i) => (
-                <motion.div 
-                  key={i}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  className="relative pl-8 border-l-2 border-primary/30"
+            <SectionHeading size="sm" title="Education" />
+
+            <ol className="mt-10 space-y-10">
+              {education.map((edu, index) => (
+                <motion.li
+                  key={index}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, delay: index * 0.06, ease: 'easeOut' }}
+                  className="relative border-l border-border pl-7"
                 >
-                  <div className="absolute -left-[9px] top-0 size-4 rounded-full bg-primary border-4 border-background"></div>
-                  <div className="flex items-center gap-2 text-primary mb-2">
-                    <GraduationCap size={18} />
-                    <span className="text-sm font-mono">{edu.year}</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[7px] top-1.5 size-3 rounded-full border-2 border-background bg-primary"
+                  />
+
+                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+                    <GraduationCap size={14} />
+                    <span>{edu.year}</span>
                   </div>
-                  <h3 className="text-xl font-bold text-white">{edu.degree}</h3>
-                  <p className="text-slate-300 font-medium mb-2">{edu.school}</p>
-                  <p className="text-sm text-slate-400">{edu.description}</p>
-                </motion.div>
+
+                  <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-foreground">
+                    {edu.degree}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-foreground/70">{edu.school}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {edu.description}
+                  </p>
+                </motion.li>
               ))}
-            </div>
+            </ol>
           </div>
 
           <div>
-            <div className="mb-12">
-              <h2 className="text-4xl font-bold mb-4">Certifications</h2>
-              <div className="h-1 w-20 bg-primary rounded-full"></div>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {certifications.map((cert, i) => (
-                <motion.div 
-                  key={i}
-                  initial={{ opacity: 0, y: 10 }}
+            <SectionHeading size="sm" title="Certifications" />
+
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+              {certifications.map((cert, index) => (
+                <motion.li
+                  key={index}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-start gap-3 hover:border-primary/50 transition-colors"
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.4, delay: index * 0.04, ease: 'easeOut' }}
+                  className="flex items-start gap-3 rounded-lg border border-border bg-card/50 p-4 transition-colors hover:border-primary/40"
                 >
-                  <div className="size-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                    <BrainCircuit size={20} />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-white text-sm leading-tight">{cert.title}</h4>
-                  </div>
-                </motion.div>
+                  <BrainCircuit size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="text-sm font-medium leading-snug text-foreground">
+                    {cert.title}
+                  </span>
+                </motion.li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </div>

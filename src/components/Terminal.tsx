@@ -17,6 +17,13 @@ const Terminal = () => {
   const [lines, setLines] = useState<string[]>([]);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setLines(FULL_TEXT);
+      return;
+    }
+
     let currentLine = 0;
     const interval = setInterval(() => {
       if (currentLine < FULL_TEXT.length) {
@@ -30,20 +37,28 @@ const Terminal = () => {
   }, []);
 
   return (
-    <div className="w-full bg-black/80 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden font-mono text-xs sm:text-sm shadow-2xl">
-      <div className="bg-white/5 px-4 py-2 border-b border-white/10 flex items-center gap-2">
-        <div className="size-2.5 rounded-full bg-red-500/50"></div>
-        <div className="size-2.5 rounded-full bg-yellow-500/50"></div>
-        <div className="size-2.5 rounded-full bg-green-500/50"></div>
-        <span className="ml-2 text-[10px] text-slate-500 uppercase tracking-widest">bash — 80x24</span>
+    <div className="w-full overflow-hidden rounded-xl border border-border bg-[#04070f] font-mono text-[11px] shadow-2xl sm:text-xs">
+      <div className="flex items-center gap-2 border-b border-border/70 bg-white/[0.03] px-4 py-2.5">
+        <div className="size-2.5 rounded-full bg-red-500/50" aria-hidden="true"></div>
+        <div className="size-2.5 rounded-full bg-yellow-500/50" aria-hidden="true"></div>
+        <div className="size-2.5 rounded-full bg-green-500/50" aria-hidden="true"></div>
+        <span className="ml-2 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+          bash — 80x24
+        </span>
       </div>
-      <div className="p-6 space-y-2 min-h-[200px]">
+
+      <div className="min-h-[200px] space-y-1.5 p-5">
         {lines.map((line, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, x: -10 }}
+            initial={{ opacity: 0, x: -8 }}
             animate={{ opacity: 1, x: 0 }}
-            className={line && line.includes('[SUCCESS]') ? "text-green-400" : "text-primary/80"}
+            transition={{ duration: 0.25 }}
+            className={
+              line && line.includes('[SUCCESS]')
+                ? 'text-emerald-400'
+                : 'text-primary/80'
+            }
           >
             {line}
           </motion.div>
@@ -51,7 +66,7 @@ const Terminal = () => {
         <motion.div
           animate={{ opacity: [0, 1] }}
           transition={{ repeat: Infinity, duration: 0.8 }}
-          className="inline-block w-2 h-4 bg-primary/50 align-middle ml-1"
+          className="ml-1 inline-block h-4 w-2 bg-primary/50 align-middle"
         />
       </div>
     </div>

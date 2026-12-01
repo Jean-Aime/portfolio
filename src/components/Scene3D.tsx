@@ -69,19 +69,14 @@ const DataParticles = () => {
   return (
     <points ref={mesh}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={count}
-          array={points}
-          itemSize={3}
-        />
+        <bufferAttribute attach="attributes-position" args={[points, 3]} />
       </bufferGeometry>
-      <pointsMaterial 
-        size={0.04} 
-        color="#0ea5e9" 
-        transparent 
-        opacity={0.6} 
-        sizeAttenuation 
+      <pointsMaterial
+        size={0.04}
+        color="#0ea5e9"
+        transparent
+        opacity={0.6}
+        sizeAttenuation
         blending={THREE.AdditiveBlending}
       />
     </points>
@@ -89,20 +84,24 @@ const DataParticles = () => {
 };
 
 const Scene3D = () => {
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   return (
-    <div className="absolute inset-0 -z-10 pointer-events-none opacity-60">
-      <Canvas dpr={[1, 2]}>
+    <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden opacity-50 pointer-events-none">
+      <Canvas dpr={[1, 2]} frameloop={prefersReducedMotion ? 'demand' : 'always'}>
         <PerspectiveCamera makeDefault position={[0, 0, 8]} fov={45} />
         <ambientLight intensity={0.2} />
         <pointLight position={[10, 10, 10]} intensity={2} color="#0ea5e9" />
         <pointLight position={[-10, -10, -10]} intensity={1} color="#3b82f6" />
         <spotLight position={[0, 5, 10]} angle={0.3} penumbra={1} intensity={2} castShadow />
-        
+
         <AbstractCore />
         <DataParticles />
-        
+
         <Environment preset="city" />
-        <fog attach="fog" args={['#020617', 5, 25]} />
+        <fog attach="fog" args={['#060b16', 5, 25]} />
       </Canvas>
     </div>
   );
